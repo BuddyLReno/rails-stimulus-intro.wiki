@@ -1,3 +1,3 @@
-[[⬅️ to Course Overview|Course Overview]]
+[[⬅️  to Course Overview|Course Overview]]
 
 Content coming soon.
