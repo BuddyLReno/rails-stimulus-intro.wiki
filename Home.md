@@ -4,4 +4,4 @@ To get started, please visit the [[Course Overview|Course Overview]] page.
 
 Thanks for checking out my course! I would love any constructive feedback you can give! Just open an issue with your feedback, labeled appropriately.
 
-[Course Feedback](https://github.com/BuddyLReno/rails-stimulus-intro/issues/new?labels=feedback%2C+course) || [Course Bug Report](https://github.com/BuddyLReno/rails-stimulus-intro/issues/new?labels=bug%2C+course)
+[📝 Course Feedback](https://github.com/BuddyLReno/rails-stimulus-intro/issues/new?labels=feedback%2C+course) || [🐞 Course Bug Report](https://github.com/BuddyLReno/rails-stimulus-intro/issues/new?labels=bug%2C+course)
