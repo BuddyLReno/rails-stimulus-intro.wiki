@@ -2,4 +2,6 @@ Welcome! The intention of this wiki is to provide a detailed workshop-like walkt
 
 To get started, please visit the [[Course Overview|Course Overview]] page.
 
-Thanks for checking out my course! I would love any constructive feedback you can give! Just open an issue on the [Issues](/rails-stimulus-intro/issues) tab with your feedback.
+Thanks for checking out my course! I would love any constructive feedback you can give! Just open an issue with your feedback, labeled appropriately.
+
+[Course Feedback](https://github.com/BuddyLReno/rails-stimulus-intro/issues/new?labels=feedback%2C+course) || [Course Bug Report](https://github.com/BuddyLReno/rails-stimulus-intro/issues/new?labels=bug%2C+course)
