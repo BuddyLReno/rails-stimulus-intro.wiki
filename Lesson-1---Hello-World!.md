@@ -1,12 +1,12 @@
 [[⬅️  to Course Overview|Course Overview]] || [📝 Lesson 1 Feedback](https://github.com/BuddyLReno/rails-stimulus-intro/issues/new?labels=feedback%2C+lesson%201) || [🐞 Lesson 1 Bug Report](https://github.com/BuddyLReno/rails-stimulus-intro/issues/new?labels=bug%2C+lesson%201)
 
-In this lesson, you'll be installing Stimulus, setting up the dynamic loading with webpacker in application.js, and creating your first controller. The following is a checklist of tasks with relevant documentation to help you complete this lesson.
+In this lesson, you'll be installing Stimulus, setting up the dynamic loading with webpacker in `application.js`, and creating your first controller. The following is a checklist of tasks with relevant documentation to help you complete this lesson.
 
-✅ Add stimulus with Yarn.
+## ✅ Add stimulus with Yarn.
 
 `yarn add stimulus`
 
-✅ Setup the dynamic loader in application.js
+## ✅ Setup the dynamic loader in application.js
 
 Relevant Docs: [Stimulus Docs - Installation Using Webpack](https://stimulusjs.org/handbook/installing#using-webpack)
 
@@ -32,3 +32,16 @@ const context = require.context("./controllers", true, /\.js$/)
 application.load(definitionsFromContext(context))
 ```
 Add the webpack code to `application.js` located in `/app/frontend/packs`
+
+## ✅ Create your first controller
+
+In `/app/frontend/controllers` create a new file called `hello_world_controller.js`.
+
+Paste in the following code:
+```javascript
+import { Controller } from "stimulus"
+
+export default class HelloWorldController extends Controller {
+  // CODE ME
+}
+```
