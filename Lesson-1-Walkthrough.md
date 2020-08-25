@@ -1,3 +1,5 @@
+[[⬅️  to Lesson 1 Details|Lesson-1---Hello-World!]] || [📝 Lesson 1 Feedback](https://github.com/BuddyLReno/rails-stimulus-intro/issues/new?labels=feedback%2C+lesson%201) || [🐞 Lesson 1 Bug Report](https://github.com/BuddyLReno/rails-stimulus-intro/issues/new?labels=bug%2C+lesson%201)
+
 ## Dynamic Loader
 
 Since rails is using webpack by default for javascript, stimulus utilizes a dynamic loader which means you don't have to manually load each controller into Stimulus' application instance. 
