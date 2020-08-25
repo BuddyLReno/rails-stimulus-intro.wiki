@@ -8,6 +8,8 @@ In this lesson, you'll be installing Stimulus, setting up the dynamic loading wi
 
 ✅ Setup the dynamic loader in application.js
 
+Relevant Docs: [Stimulus Docs - Installation Using Webpack](https://stimulusjs.org/handbook/installing#using-webpack)
+
 Since rails is using webpack by default for javascript, stimulus utilizes a dynamic loader which means you don't have to manually load each controller into Stimulus' application instance. 
 
 ```javascript
@@ -29,7 +31,4 @@ const application = Application.start()
 const context = require.context("./controllers", true, /\.js$/)
 application.load(definitionsFromContext(context))
 ```
-
-[Stimulus Docs - Installation Using Webpack](https://stimulusjs.org/handbook/installing#using-webpack)
-
-
+Add the webpack code to `application.js` located in `/app/frontend/packs`
