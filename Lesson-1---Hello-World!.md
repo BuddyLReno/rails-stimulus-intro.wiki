@@ -45,6 +45,7 @@ Add the webpack code to `application.js` located in `/app/frontend/packs`
 In `/app/frontend/controllers` create a new file called `hello_world_controller.js`.
 
 Paste in the following code:
+
 ```javascript
 import { Controller } from "stimulus"
 
@@ -52,7 +53,10 @@ export default class HelloWorldController extends Controller {
   // CODE ME
 }
 ```
-You should already be familiar with some of this syntax, but if you aren't, here's the relevant docs for your perusal:
-* [Import | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
-* [Classes | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
-* [Export | MDN](https://developer.mozilla.org/en-US/docs/web/javascript/reference/statements/export)
+
+> 💡 _You should already be familiar with some of this syntax, but if you aren't, here's the relevant docs for your perusal:_
+> * [Import | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
+> * [Classes | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
+> * [Export | MDN](https://developer.mozilla.org/en-US/docs/web/javascript/reference/statements/export)
+> * [ES6 import, export, default cheatsheet | HackerNoon](https://hackernoon.com/import-export-default-require-commandjs-javascript-nodejs-es6-vs-cheatsheet-different-tutorial-example-5a321738b50f)
+
