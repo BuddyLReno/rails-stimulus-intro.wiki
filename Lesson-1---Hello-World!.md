@@ -52,3 +52,7 @@ export default class HelloWorldController extends Controller {
   // CODE ME
 }
 ```
+You should already be familiar with some of this syntax, but if you aren't, here's the relevant docs for your perusal:
+* [Import | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
+* [Classes | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
+* [Export | MDN](https://developer.mozilla.org/en-US/docs/web/javascript/reference/statements/export)
