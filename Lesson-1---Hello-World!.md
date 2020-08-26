@@ -78,8 +78,21 @@ This setups a class called HelloWorldController that stimulus will load. If you 
 
 So we have the controller, and the Stimulus application will load it, but we have to make this controller aware of the html. We do that by attaching a special data attribute to an html element that will tell Stimulus to attach a controller to that element. To get to the html we want to attach to, open `/app/views/home/index.html.erb`. You'll find the html for our very simple homepage here. 
 
-On the `<div>` element, modify it to read: `<div data-controller="hello-world">`. Stimulus' [naming convention](https://stimulusjs.org/reference/controllers#naming-conventions) specifies that controller names are written in kebab-case (ex: date-picker, list-item, hello-world). The word `controller` is dropped off the name of the class identifier. Now your new `HelloWorldController` is aware of your html and is finally attached! 
+On the `<div>` element, modify it to read: `<div data-controller="hello-world">`. 
+
+```html
+<h1>Hello World</h1>
+
+<div data-controller="hello-world">
+  <button>Say Hello!</button>
+  <input type="text"/>
+</div>
+```
+
+Stimulus' [naming convention](https://stimulusjs.org/reference/controllers#naming-conventions) specifies that controller names are written in kebab-case (ex: date-picker, list-item, hello-world). The word `controller` is dropped off the name of the class identifier. Now your new `HelloWorldController` is aware of your html and is finally attached! 
 
 **📌 A little note about Scope**
 
 When you attach a controller to an element via `data-controller`, you are defining the scope of what html your controller can be aware of. In our current setup, the button and input elements are part of the `HelloWorldController` scope, but the `<h1>` tag is not part of that scope. If you try to attach stimulus event handlers and targets, they will not be picked up by the `HelloWorldController`.
+
+##✅ Make a button action
