@@ -95,4 +95,4 @@ Stimulus' [naming convention](https://stimulusjs.org/reference/controllers#namin
 
 When you attach a controller to an element via `data-controller`, you are defining the scope of what html your controller can be aware of. In our current setup, the button and input elements are part of the `HelloWorldController` scope, but the `<h1>` tag is not part of that scope. If you try to attach stimulus event handlers and targets, they will not be picked up by the `HelloWorldController`.
 
-##✅ Make a button action
+## ✅ Make a button action
