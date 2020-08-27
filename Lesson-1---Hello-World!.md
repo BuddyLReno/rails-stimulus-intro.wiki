@@ -45,6 +45,8 @@ application.load(definitionsFromContext(context))
 ```
 Add the webpack code to `application.js` located in `/app/frontend/packs`
 
+With this setup, you need to add all your `*_controller.js` files in `/app/frontend/controllers`. This dynamic loader will look in that folder and all subfolders for controller files to dynamically load. instead of needing to manually specify each controller like the example above.
+
 
 ## ✅ Create your first controller
 
@@ -56,7 +58,7 @@ Relevant Docs: [Controllers](https://stimulusjs.org/reference/controllers) | [Ac
 * Connect the HelloWorldController to the `<div>` wrapper.
 
 ### Walkthrough
-In `/app/frontend/controllers` create a new file called `hello_world_controller.js`. This will be the location that all controllers are stored. You can create folders underneath this if you wish. The dynamic loader that you added in the initial setup looks specifically in this folder for controllers to load.
+In `/app/frontend/controllers` create a new file called `hello_world_controller.js`. 
 
 Paste in the following code:
 
