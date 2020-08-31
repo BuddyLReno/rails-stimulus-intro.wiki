@@ -17,24 +17,13 @@ We'll be building a controller that will hook into the button and insert "Hello 
 
 Relevant Docs: [Stimulus Docs - Installation Using Webpack](https://stimulusjs.org/handbook/installing#using-webpack)
 
-**Tasks**
-* Setup dynamic loader
-
 ### Walkthrough
 
 Since rails is using webpack by default for javascript, stimulus utilizes a dynamic loader which means you don't have to manually load each controller into Stimulus' application instance. 
 
+Add the following code to `application.js` located in `/app/frontend/packs`
+
 ```javascript
-// other systems
-import { Application } from "stimulus"
-
-import HelloController from "./controllers/hello_controller"
-import ClipboardController from "./controllers/clipboard_controller"
-
-const application = Application.start()
-application.register("hello", HelloController)
-application.register("clipboard", ClipboardController)
-
 // with webpack
 import { Application } from "stimulus"
 import { definitionsFromContext } from "stimulus/webpack-helpers"
@@ -43,7 +32,6 @@ const application = Application.start()
 const context = require.context("./controllers", true, /\.js$/)
 application.load(definitionsFromContext(context))
 ```
-Add the webpack code to `application.js` located in `/app/frontend/packs`
 
 With this setup, you need to add all your `*_controller.js` files in `/app/frontend/controllers`. This dynamic loader will look in that folder and all subfolders for controller files to dynamically load. instead of needing to manually specify each controller like the example above.
 
