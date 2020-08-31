@@ -120,3 +120,13 @@ The `data-action` property is what holds the action descriptor for stimulus. Her
 ![](https://i.imgur.com/dbG6uoi.png)
 
 ## ✅ Target the Textbox
+Relevant Docs: [Targets](https://stimulusjs.org/reference/targets) | [Target Descriptors](https://stimulusjs.org/reference/targets#descriptors) | [Controller Target Properties](https://stimulusjs.org/reference/targets#properties)
+
+**Tasks**
+* Add a `static targets` array to the controller.
+* Add a target called `textbox`.
+* Connect the html with the target descriptor.
+* Use the target in the `sayHello` method to print "Hello World!" in the textbox.
+
+### Walkthrough
+
