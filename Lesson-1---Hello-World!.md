@@ -38,7 +38,7 @@ With this setup, you need to add all your `*_controller.js` files in `/app/front
 
 ## ✅ Create your first controller
 
-Relevant Docs: [Controllers](https://stimulusjs.org/reference/controllers) | [Actions](https://stimulusjs.org/reference/actions) | [Controller Naming Conventions](https://stimulusjs.org/reference/controllers#naming-conventions) | [Controller Scope](https://stimulusjs.org/reference/controllers#scopes)
+Relevant Docs: [Controllers](https://stimulusjs.org/reference/controllers) | [Controller Naming Conventions](https://stimulusjs.org/reference/controllers#naming-conventions) | [Controller Scope](https://stimulusjs.org/reference/controllers#scopes)
 
 **Tasks**
 * Create a file called `hello_world_controller.js` in `app/frontend/controllers`
@@ -86,3 +86,37 @@ Stimulus' [naming convention](https://stimulusjs.org/reference/controllers#namin
 When you attach a controller to an element via `data-controller`, you are defining the scope of what html your controller can be aware of. In our current setup, the button and input elements are part of the `HelloWorldController` scope, but the `<h1>` tag is not part of that scope. If you try to attach stimulus event handlers and targets, they will not be picked up by the `HelloWorldController`.
 
 ## ✅ Make a button action
+Relevant docs: [Actions](https://stimulusjs.org/reference/actions) | [Action Descriptors](https://stimulusjs.org/reference/actions#descriptors) | [Action Naming Conventions](https://stimulusjs.org/reference/actions#naming-conventions)
+
+**Tasks**
+* Add a function called `sayHello` to the controller.
+* Function prints "Hello World!" to the textbox.
+* Activate function with a click event on the button.
+
+### Walkthrough
+
+Now that you have a controller, let's try using it. In the controller, create a function called sayHello and add a console log to it. Functions are named using [camelCase](https://stimulusjs.org/reference/actions#naming-conventions). 
+
+```javascript
+export default class HelloWorldController extends Controller {
+
+  sayHello() {
+    console.log('Hello World!', this.element);
+  }  
+
+}
+```
+
+> 💡 `this.element` refers to the element that the controller is attached to. We can use that to verify that our controller is hooked up correctly in the console. The context of `this` is the `HelloWorldController`.
+
+In the html, you need to make the button aware of the new function with an [Action Descriptor](https://stimulusjs.org/reference/actions#descriptors). Edit your button html to look like the following:
+
+```html
+<button data-action="click->hello-world#sayHello">Say Hello!</button>
+```
+
+The `data-action` property is what holds the action descriptor for stimulus. Here's the breakdown: `event->controller-name#methodName`. This tells stimulus to attach the `sayHello` method on the `HelloWorldController` to the button's `click` event. When you click the button, you should now see the console log in your browser!
+
+![](https://i.imgur.com/dbG6uoi.png)
+
+## ✅ Target the Textbox
