@@ -130,3 +130,39 @@ Relevant Docs: [Targets](https://stimulusjs.org/reference/targets) | [Target Des
 
 ### Walkthrough
 
+Let's begin by creating a special `targets` array at the top of the class, with a single value of `"textbox"`;
+
+```javascript
+export default class HelloWorldController extends Controller {
+  static targets = ["textbox"];
+```
+
+Stimulus uses this to setup [various properties](https://stimulusjs.org/reference/targets#properties) that make it easy to use and work with your html elements. In this case, `textbox` would be generated into `textboxTarget`, `textboxTargets`, and `hasTextboxTarget`.
+
+| Type | Name | Value |
+| --- | --- | --- |
+| Singular | `this.[name]Target` | The first matching target in scope |
+| Plural | `this.[name]Targets` | An array of all matching targets in scope |
+| Existential | `this.has[Name]Targets` | A boolean indicating whether this is a matching target in scope |
+
+Change the `sayHello` function to use the target and write hello world with the value property.
+
+```javascript
+sayHello() {
+  this.textboxTarget.value = "Hello world!";
+}
+```
+
+Great! The final piece of the puzzle is to hook up the target to the specific html element. You do this by using the `data-target` attribute.
+
+```html
+<input type="text" data-target="hello-world.textbox"/>
+```
+
+Like actions, this syntax is pretty similar: `controller-name.targetName`. In this case, `hello-world` is the controller and `textbox` is the target name.
+
+If done correctly, when you click the button, you should see "Hello world!" appear in the textbox!
+
+![](https://i.imgur.com/2AdmvDB.png)
+
+This concludes Lesson 1. On to [[🔗 Lesson 2|Lesson-2---Connect-a-Form]]!
