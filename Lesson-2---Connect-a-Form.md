@@ -228,4 +228,54 @@ validateForm() {
 
 Done! Refresh your page and when you type into either textbox, the submit button will enable and disable itself based on the current values.
 
+## Final Controller
+```javascript
+import { Controller } from 'stimulus';
+
+export default class ShortStoryController extends Controller {
+  static targets = [
+    'submitButton',
+    'title',
+    'storyText'
+  ];
+
+  previousTitle = '';
+  previousStory = '';
+
+  get storyText() {
+    return this.storyTextTarget.value;
+  }
+
+  get title() {
+    return this.titleTarget.value;
+  }
+
+  get isTitleChanged() {
+    return this.previousTitle !== this.title;
+  }
+
+  get isStoryChanged() {
+    return this.previousStory !== this.storyText;
+  }
+
+  get isFormValid() {
+    return this.isTitleChanged || this.isStoryChanged;
+  }
+
+  set disableForm(value) {
+    this.submitButtonTarget.disabled = value;
+  }
+
+  connect() {
+    this.previousTitle = this.title;
+    this.previousStory = this.storyText;
+    this.disableForm = true;
+  }
+
+  validateForm() {
+    this.disableForm = this.isFormValid ? false : true;
+  }
+}
+```
+
 This concludes Lesson 2. On to [[🔗 Lesson 3|Lesson-3---Creating-a-Success-Message]]!
