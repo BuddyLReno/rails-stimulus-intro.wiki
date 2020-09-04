@@ -110,14 +110,122 @@ If done correctly, the submit button should be disabled when you refresh your br
 
 ![](https://i.imgur.com/v4hd2kn.png)
 
-## ✅ Refactor with a Setter
-Relevant docs: [Getters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get) | [Setters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/set) | [Controllers simplify refactoring](https://stimulusjs.org/handbook/hello-stimulus#controllers-simplify-refactoring)
+Let's do a quick refactor with a Setter.
+
+> 💡 _If you're not familiar with getters and setters in javascript, here's some relevant documentation_
+> * [Getters | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)
+> * [Setters | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/set)
+
+Below the `targets` declaration, add a setter called `disableForm` that takes in `value`. Value can be named whatever you want.
+
+```javascript
+set disableForm(value) {
+  
+}
+```
+
+Add the button target and assign value to `disabled`.
+
+```javascript
+set disableForm(value) {
+  this.submitButtonTarget.disabled = value;
+}
+```
+
+Now you can assign `true`/`false` to it like a regular property in the `connect` method.
+
+```javascript
+connect() {
+  this.disableForm = true;
+}
+```
+
+## ✅ Use keyup event to re-enable the submit button
+Relevant docs: [Actions](https://stimulusjs.org/reference/actions) | [keyup Event](https://developer.mozilla.org/en-US/docs/Web/API/Document/keyup_event)
 
 **Tasks**
-* Create a setter called `disableForm`
-* Move the disabling of the submit button to the setter.
-* Use the setter instead in the `connect` method.
+* Connect form keyup event to controller to `validateForm()` method
+* Add getters for input target values.
+* Add properties for storing the previous value of each input state.
+* Store previous state on connect.
+* Check if previous input state is the same as the new input values and enable the button.
 
-### Walkthrough
+## Walkthrough
 
-Getters and Setters are cool in that they allow you to define simple and complex properties for javascript classes. I don't personally want to type `this.submitButtonTarget.disabled` every time I need to enable or disable the button. We can make this easier to read using a setter.
+Let's start by adding a keyup event to the controller. After the connect method, add a `validateForm()` method to the controller. Then attach the action to the form tag to listen for the event.
+
+```javascript
+validateForm() {
+}
+```
+
+```html
+<%= simple_form_for @short_story, data: { action: "keyup->short-story#validateForm" } do |form| %>
+```
+
+> 💡 _Notice that the action was added to the form tag and not to each input? This is because the keyup event bubbles up which enables you to take advantage of [event delegation](https://davidwalsh.name/event-delegate).
+
+When each input element fires a `keyup` event, the action for keyup will catch it on the form tag and send it to the `validateForm` method!
+
+Next, add some variables to store previous input state as well as some getters to make it easy to obtain the current value from the input targets.
+
+```javascript
+// included for reference
+export default class ShortStoryController extends Controller {
+  static targets = [
+    'submitButton',
+    'title',
+    'storyText'
+  ];
+
+  previousTitle = '';
+  previousStory = '';
+
+  get title() {
+    return this.titleTarget.value;
+  }
+
+  get storyText() {
+    return this.storyTextTarget.value;
+  }
+```
+
+In the connect method, store the initial state of the inputs. This will help determine when the form has been edited.
+
+```javascript
+connect() {
+  this.previousTitle = this.title;
+  this.previousStory = this.storyText;
+  this.disableForm = true;
+}
+```
+
+Easy! The initial state is stored (helpful when this form is re-used for editing the story!), and we can determine when an input has been changed.  Add two more getters to create properties that tell us whether the inputs are changed or not.
+
+```javascript
+get isTitleChanged() {
+  return this.previousTitle !== this.title;
+}
+
+get isStoryChanged() {
+  return this.previousStory !== this.storyText;
+}
+```
+
+Cool! Now you can call `this.isStoryChanged` or `this.isTitleChanged` and get a boolean to tell you whether those properties have been changed or not.  Let's add one more getter to the controller that states if the form is valid and then update `validateForm` to finally connect the dots on keyup.
+
+```javascript
+get isFormValid() {
+  return this.isTitleChanged || this.isStoryChanged;
+}
+```
+
+```javascript
+validateForm() {
+  this.disableForm = this.isFormValid ? false : true;
+}
+```
+
+Done! Refresh your page and when you type into either textbox, the submit button will enable and disable itself based on the current values.
+
+This concludes Lesson 2. On to [[🔗 Lesson 3|Lesson-3---Creating-a-Success-Message]]!
