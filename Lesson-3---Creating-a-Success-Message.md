@@ -125,4 +125,4 @@ Submitting the form now will dispatch this event which will be picked up by the 
 
 If you'd like, you can console log the data to see what the payload looks like. You can also open the [`short_stories_controller`](https://github.com/BuddyLReno/rails-stimulus-intro/blob/master/solutions/finished-app/app/controllers/short_stories_controller.rb#L30-L40) to  see how the payload is created with Rails and sent back to the client.
 
-This concludes 
+This concludes Lesson 3. On to [[🔗 Lesson 4|Lesson-4---Testing-with-Jest]]!
