@@ -3,7 +3,7 @@
 We've got a form connected to our Stimulus controller but the form still uses a regular postback to do it's submission. Let's fix that by hooking into events supplied by Rails-ujs.
 
 ## ✅ Convert form to send via ajax and connect to Stimulus
-Relevant docs: [Rails-ujs](https://guides.rubyonrails.org/working_with_javascript_in_rails.html) | [Rails-ujs event handlers](https://guides.rubyonrails.org/working_with_javascript_in_rails.html#rails-ujs-event-handlers)
+Relevant docs: [Rails-ujs](https://guides.rubyonrails.org/working_with_javascript_in_rails.html) | [Rails-ujs event handlers](https://guides.rubyonrails.org/working_with_javascript_in_rails.html#rails-ujs-event-handlers) | [Actions](https://stimulusjs.org/reference/actions)
 
 **Tasks**
 * Add `remote:true` to the form
@@ -35,3 +35,68 @@ ajaxSuccess() {
   console.log('Form submitted successfully!');
 }
 ```
+
+If everything is connected correctly, you should see the "Form submitted successfully!" in your console after submitting the form!
+
+## ✅ Show a success message after submission
+Relevant docs: [Targets](https://stimulusjs.org/reference/targets)
+
+The form submits without a postback, but it's kind of useless without showing the user what's happening. Use the new `ajaxSuccess` method to show the existing `Card-successMessage` block with a special `show` class.
+
+**Tasks**
+* Add a target for `successMessage` and connect it to stimulus
+* Modify the classlist for the `successMessage` to add the `show` class.
+
+### Walkthrough
+
+Find the `Class-successMessage` element and modify it to add the `data-target` attribute. Add the `successMessage` to the target list in the stimulus controller.
+
+```html
+<p class="Card-successMessage" data-target="short-story.successMessage">
+```
+
+```javascript
+static targets = [
+    'submitButton',
+    'title',
+    'storyText',
+    'successMessage'
+  ];
+```
+
+Great! Before we move on, let's add a reference to the `show` class below the `previous` input variables.
+
+```javascript
+previousTitle = '';
+previousStory = '';
+showClass = 'show';
+```
+
+Final step is to modify the `ajaxSuccess` method to add the `show` class!
+
+```javascript
+ajaxSuccess() {
+    this.successMessageTarget.classList.add(this.showClass);
+  }
+```
+
+Submitting the form now should show the success message!
+
+![](https://i.imgur.com/UCynTD5.png)
+
+## ✅ Communicate to another controller with custom events
+Relevant docs: [CustomEvents](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent)
+
+> 💡 _If you need to support Internet Explorer, you will need a polyfill for the CustomEvent. This polyfill can be found on the MDN link above this message._
+
+**Tasks**
+* Create a CustomEvent called `shortStoryForm:success`.
+* Load the CustomEvent with data received from Rails-ujs `ajax:success` event.
+* Dispatch the event 
+
+### Walkthrough
+
+You may have noticed a heading below the form called "Last Edit". There's another controller that is tied to an element below that header that will show the last date and time the form was used. The example is a bit contrived, but shows how you can communicate between different controllers with CustomEvents. 
+
+Create a method on the stimulus controller that takes in some `data` and create a custom event with it. Then use the document to dispatch the event.
+
