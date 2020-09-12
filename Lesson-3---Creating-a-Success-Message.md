@@ -87,7 +87,7 @@ Submitting the form now should show the success message!
 ## ✅ Communicate to another controller with custom events
 Relevant docs: [CustomEvents](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent)
 
-> 💡 _If you need to support Internet Explorer, you will need a polyfill for the CustomEvent. This polyfill can be found on the MDN link above this message._
+> 💡 _If you need to support Internet Explorer, you will need a polyfill for the CustomEvent. The polyfill specifically helps with being able to pass data with the custom event. This polyfill can be found on the MDN link above this message._
 
 **Tasks**
 * Create a CustomEvent called `shortStoryForm:success`.
@@ -98,5 +98,31 @@ Relevant docs: [CustomEvents](https://developer.mozilla.org/en-US/docs/Web/API/C
 
 You may have noticed a heading below the form called "Last Edit". There's another controller that is tied to an element below that header that will show the last date and time the form was used. The example is a bit contrived, but shows how you can communicate between different controllers with CustomEvents. 
 
-Create a method on the stimulus controller that takes in some `data` and create a custom event with it. Then use the document to dispatch the event.
+Create a method on the stimulus controller called `sendSuccessEvent` that takes in some `data` and create a custom event with it, using the name `shortStoryForm:success`. Then use the document to dispatch the event.
 
+```javascript
+sendSuccessEvent(data) {
+    const event = new CustomEvent('shortStoryForm:success', {
+      detail: data
+    });
+    document.dispatchEvent(event);
+  }
+```
+
+Any javascript can listen for this event and get the data contained within, specifically the other controller that's also loaded on this page.  Let's modify the `ajaxSuccess` method to accept the event being sent by Rails-ujs. The `ajax:success` event is a custom event as well with it's data contained in a `detail` property. Specifically in the first item of the array. Modify the `ajaxSuccess` method like this:
+
+```javascript
+ajaxSuccess(event) {
+    const data = event.detail[0];
+    this.sendSuccessEvent(data);
+    this.successMessageTarget.classList.add(this.showClass);
+  }
+```
+
+Submitting the form now will dispatch this event which will be picked up by the other controller! 
+
+![](https://i.imgur.com/LKXPsmf.png)
+
+If you'd like, you can console log the data to see what the payload looks like. You can also open the [`short_stories_controller`](https://github.com/BuddyLReno/rails-stimulus-intro/blob/master/solutions/finished-app/app/controllers/short_stories_controller.rb#L30-L40) to  see how the payload is created with Rails and sent back to the client.
+
+This concludes 
