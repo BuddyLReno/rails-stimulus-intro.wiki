@@ -3,7 +3,7 @@
 In this lesson, you'll be installing Stimulus, setting up the dynamic loading with webpacker in `application.js`, and creating your first controller. The following is a checklist of tasks with relevant documentation to help you complete this lesson.
 
 ## ✅ Start the App
-In your terminal, run `bundle && yarn` to get your dependencies installed. Run `bundle exec rails s` and navigate in your browser to [http://localhost:3000](http://localhost:3000)
+In your terminal, navigate to the `starter-app` folder and run `bundle && yarn` to get your dependencies installed. Run `bundle exec rails s` and navigate in your browser to [http://localhost:3000](http://localhost:3000)
 
 ![Hello World Page](https://i.imgur.com/O2dIRy1.png)
 
