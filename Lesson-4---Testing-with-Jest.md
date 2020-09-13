@@ -87,3 +87,9 @@ test('disables submit button', () => {
 
 This test will grab the button, then check that the disabled attribute is set to true!  Running `npx jest --verbose` in your terminal again should see this test turn green.
 
+## ✅ #validateForm - editing title enables submit button
+
+This test is similar to the last one, except this time we need to simulate typing into a text field has occurred. `@testing-library`'s solution for something like that is the `userEvent` function.  You'll need to:
+
+* Get a reference to the submit button with `getByTestId`.
+* Get a reference to the title input
