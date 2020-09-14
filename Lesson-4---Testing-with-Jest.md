@@ -209,3 +209,46 @@ expect(document.dispatchEvent.mock.calls[0][0].type).toBe(
 So the `.mock` property stores information about the mock and it's specifics. In this case, we're interested in the `calls` property. This is an array of calls that also stores an array of arguments. `calls[CALL_INDEX][ARGUMENT_INDEX]` for example. So if you had two calls to function `a(arg1, arg2)` and you wanted to see the second argument the second time it was called, you would get that like this: `.calls[1][1]`.  `.calls[1]` references the second time the code called the `a` function and `.calls[1][1]` would get the second argument (`arg2`) from the second time the `a` function was called.
 
 I know, it sounds like a lot and it kind of is. You can read through the documentation for [jest mocks here](https://jestjs.io/docs/en/mock-functions) to get a better understanding of it. 
+
+The last bit, `.type`, gives us the name of the event that was called which is expected to be `shortStoryForm:success`.  Putting everything together:
+
+```javascript
+test('emits a shortStoryForm:success event', () => {
+      const event = new CustomEvent('ajax:success', {
+        detail: [{ someKey: 'someValue', status: 200 }]
+      });
+      const form = getByTestId(document.body, 'form');
+      document.dispatchEvent = jest.fn();
+      fireEvent(form, event);
+      expect(document.dispatchEvent.mock.calls[0][0].type).toBe(
+        'shortStoryForm:success'
+      );
+    });
+```
+
+Running `npx jest --verbose` should see the test turn green.
+
+## ✅ #ajaxSuccess - event passes along data from server
+
+The last test is a slight variation on the previous test. This time we're going to look at `.detail` from the event arg that is being passed to `dispatchEvent`.  Not much to look at with this one:
+
+```javascript
+test('shortStoryForm:success event passes along data from server', () => {
+      const event = new CustomEvent('ajax:success', {
+        detail: [{ someKey: 'someValue', status: 200 }]
+      });
+      const form = getByTestId(document.body, 'form');
+      document.dispatchEvent = jest.fn();
+      fireEvent(form, event);
+
+      // This is the difference here
+      expect(document.dispatchEvent.mock.calls[0][0].detail).toEqual({
+        someKey: 'someValue',
+        status: 200
+      });
+    });
+```
+
+Call `.detail` in the expect statement to get access to the args that were created for the CustomEvent. You can then use `.toEqual` to verify the objects are similar as expected. Running `npx jest --verbose` will see the test turn green!
+
+This concludes lesson 4.
