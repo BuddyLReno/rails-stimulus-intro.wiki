@@ -210,7 +210,7 @@ So the `.mock` property stores information about the mock and it's specifics. In
 
 I know, it sounds like a lot and it kind of is. You can read through the documentation for [jest mocks here](https://jestjs.io/docs/en/mock-functions) to get a better understanding of it. 
 
-The last bit, `.type`, gives us the name of the event that was called which is expected to be `shortStoryForm:success`.  Putting everything together:
+The last bit, `.type`, gives us the name of the event that was called which is expected to be `shortStoryForm:success`.  `.detail` in the expect statement to get access to the args that were created for the CustomEvent. You can then use `.toEqual` to verify the objects are similar as expected. Putting everything together:
 
 ```javascript
 test('emits a shortStoryForm:success event', () => {
@@ -220,28 +220,10 @@ test('emits a shortStoryForm:success event', () => {
       const form = getByTestId(document.body, 'form');
       document.dispatchEvent = jest.fn();
       fireEvent(form, event);
+
       expect(document.dispatchEvent.mock.calls[0][0].type).toBe(
         'shortStoryForm:success'
       );
-    });
-```
-
-Running `npx jest --verbose` should see the test turn green.
-
-## ✅ #ajaxSuccess - event passes along data from server
-
-The last test is a slight variation on the previous test. This time we're going to look at `.detail` from the event arg that is being passed to `dispatchEvent`.  Not much to look at with this one:
-
-```javascript
-test('shortStoryForm:success event passes along data from server', () => {
-      const event = new CustomEvent('ajax:success', {
-        detail: [{ someKey: 'someValue', status: 200 }]
-      });
-      const form = getByTestId(document.body, 'form');
-      document.dispatchEvent = jest.fn();
-      fireEvent(form, event);
-
-      // This is the difference here
       expect(document.dispatchEvent.mock.calls[0][0].detail).toEqual({
         someKey: 'someValue',
         status: 200
@@ -249,6 +231,6 @@ test('shortStoryForm:success event passes along data from server', () => {
     });
 ```
 
-Call `.detail` in the expect statement to get access to the args that were created for the CustomEvent. You can then use `.toEqual` to verify the objects are similar as expected. Running `npx jest --verbose` will see the test turn green!
+Running `npx jest --verbose` should see the test turn green!
 
 This concludes lesson 4.
