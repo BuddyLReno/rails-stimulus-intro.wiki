@@ -102,7 +102,7 @@ Reloading your page should show the log in the console! This will occur every ti
 Time to disable the submit button. Replace the console log with the code to disable the submitButtonTarget.
 ```javascript
 connect() {
-  this.submitButtonTarget.disabled = value;
+  this.submitButtonTarget.disabled = true;
 }
 ```
 
