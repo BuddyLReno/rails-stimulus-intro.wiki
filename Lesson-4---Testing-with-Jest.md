@@ -210,7 +210,7 @@ So the `.mock` property stores information about the mock and it's specifics. In
 
 I know, it sounds like a lot and it kind of is. You can read through the documentation for [jest mocks here](https://jestjs.io/docs/en/mock-functions) to get a better understanding of it. 
 
-The last bit, `.type`, gives us the name of the event that was called which is expected to be `shortStoryForm:success`.  `.detail` in the expect statement to get access to the args that were created for the CustomEvent. You can then use `.toEqual` to verify the objects are similar as expected. Putting everything together:
+The `.type` in the first expect statement, gives us the name of the event that was called which is expected to be `shortStoryForm:success`.  The `.detail` in the second expect statement, gives us access to the args that were created for the CustomEvent. We can then use `.toEqual` to verify the objects are similar as expected. Putting everything together:
 
 ```javascript
 test('emits a shortStoryForm:success event', () => {
